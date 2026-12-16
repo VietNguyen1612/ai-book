@@ -1,0 +1,8 @@
+title: AI Engineering Knowledge Base
+description: From machine learning foundations to production AI systems with Python
+theme: jekyll-theme-cayman
+
+# Keep the private Obsidian vault out of the published site
+exclude:
+  - self-notes/
+  - .obsidian/

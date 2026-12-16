@@ -1,0 +1,307 @@
+[
+  {
+    "title": "AI Engineering Knowledge Base",
+    "url": "index.html",
+    "body": "AI Engineering Knowledge Base Search the book · Start with vectors A customer writes, “I was charged twice and the app keeps crashing.” Which team should get the ticket? Can an assistant find the right policy and draft a reply? How would you know whether deploying it helped? How to use this book Follow one support desk from its first keyword rule to a release review. Each chapter has three short lessons and a Python lab. You need basic Python and no paid API or GPU. The numbers in the examples are illustrative. Part I — Foundations 1. Mathematics for AI Score a support ticket against a queue and explain what the score means. - 1.1 Vectors and dot products - 1.2 Conditional probability - 1.3 Gradients and learning rates - Chapter 1 lab 2. Data and Python Workflows Build a dataset that recreates what the router knew at arrival time. - 2.1 Labels and observation units - 2.2 Features and preprocessing - 2.3 Time splits and leakage - Chapter 2 lab Part II — Training and evaluating models 3. Classical Machine Learning Decide whether a learned routing model earns its extra complexity. - 3.1 Rules and baselines - 3.2 Linear and logistic models - 3.3 Trees and ensembles - Chapter 3 lab 4. Evaluation and Experiment Design Select a threshold under a fixed review budget. - 4.1 Precision and recall - 4.2 Calibration and decisions - 4.3 Validation and uncertainty - Chapter 4 lab 5. Deep Learning Trace a neural classifier from input tensors to parameter updates. - 5.1 Tensors and layers - 5.2 Activations and backpropagation - 5.3 Training and regularization - Chapter 5 lab Part III — Representations and language 6. Representation Learning Find related tickets even when customers use different words. - 6.1 Embeddings and similarity - 6.2 Clustering and anomaly detection - 6.3 Contrastive learning - Chapter 6 lab 7. Transformers and Language Models Explain how a model generates a response one token at a time. - 7.1 Tokenization and context - 7.2 Attention and position - 7.3 Pretraining and decoding - Chapter 7 lab Part IV — Building AI applications 8. Retrieval-Augmented Generation Ground a draft response in the right version of a support policy. - 8.1 Chunking and indexing - 8.2 Hybrid retrieval and reranking - 8.3 Evidence and abstention - Chapter 8 lab 9. AI Applications and Agents Turn an answer generator into a bounded support workflow. - 9.1 Prompt design and structured outputs - 9.2 Tool calls and state - 9.3 Agent loops and stopping rules - Chapter 9 lab Part V — Production and responsible design 10. Model Adaptation and Evaluation Choose between improving retrieval, changing instructions and training a model. - 10.1 Error analysis and datasets - 10.2 Fine-tuning and low-rank adaptation - 10.3 Human and automated evaluation - Chapter 10 lab 11. Inference and MLOps Operate the service under changing traffic and data. - 11.1 Latency and batching - 11.2 Versioning and rollouts - 11.3 Monitoring and drift - Chapter 11 lab 12. Responsible AI and System Design Decide whether the assistant is ready for a limited release. - 12.1 Privacy and data boundaries - 12.2 Fairness and oversight - 12.3 Capstone design review - Chapter 12 lab"
+  },
+  {
+    "title": "Chapter 1 — Mathematics for AI",
+    "url": "chapters/01-mathematics-for-ai/README.html",
+    "body": "Chapter 1 — Mathematics for AI Score a support ticket against a queue and explain what the score means. Table of contents 1.1 Vectors and dot products Represent a ticket by counts of refund and crash terms. A dot product multiplies each count by its corresponding weight and sums the results. 1.2 Conditional probability A useful question for a reviewer is how often a flagged ticket really is urgent. Conditioning restricts the denominator to tickets that received the flag. 1.3 Gradients and learning rates A derivative gives the local slope of a loss. Gradient descent subtracts a fraction of that slope from the current parameter. Homework Practice dot product Back to book"
+  },
+  {
+    "title": "1.2 Conditional probability",
+    "url": "chapters/01-mathematics-for-ai/conditional-probability.html",
+    "body": "Back to chapter Back to book 1.2 Conditional probability A useful question for a reviewer is how often a flagged ticket really is urgent. Conditioning restricts the denominator to tickets that received the flag. Worked example Of 100 urgent tickets, 80 were flagged. Another 120 routine tickets were flagged too. The urgent fraction among flags is 80/200 or 40%, even though the system caught 80% of urgent tickets. Check your understanding How many false flags could you allow to reach 80% precision with the same 80 correct flags? Last reviewed: 2026-12-16 Next → 1.3 Gradients and learning rates"
+  },
+  {
+    "title": "1.3 Gradients and learning rates",
+    "url": "chapters/01-mathematics-for-ai/gradients-and-learning-rates.html",
+    "body": "Back to chapter Back to book 1.3 Gradients and learning rates A derivative gives the local slope of a loss. Gradient descent subtracts a fraction of that slope from the current parameter. Worked example For loss (w − 3)² at w = 1, the slope is −4. A learning rate of 0.25 moves w to 2 and cuts loss from 4 to 1. A rate of 1 jumps to 5 and leaves loss unchanged. Check your understanding Compute the next two steps at rate 1. Why does the loss stop improving? Last reviewed: 2026-12-16 Next → Chapter 1 lab"
+  },
+  {
+    "title": "Chapter 1 lab — Mathematics for AI",
+    "url": "chapters/01-mathematics-for-ai/homework/questions.html",
+    "body": "Back to chapter Back to book Chapter 1 lab — Mathematics for AI Python exercise Implement dot product(a, b) in hw dot product.py. Return the dot product of two equal-length numeric lists. Run the examples from the repository root with Python 3.11 or later. Replace the starter exception and add a fourth test of your own. Design exercise Score a support ticket against a queue and explain what the score means. Explain your decision using a concrete ticket and one case where your approach could fail. Next → 2.1 Labels and observation units"
+  },
+  {
+    "title": "1.1 Vectors and dot products",
+    "url": "chapters/01-mathematics-for-ai/vectors-and-dot-products.html",
+    "body": "Back to chapter Back to book 1.1 Vectors and dot products Represent a ticket by counts of refund and crash terms. A dot product multiplies each count by its corresponding weight and sums the results. Worked example A ticket with counts (2, 1) and billing weights (3, −1) scores 5. Repeating the message doubles that score. If repetition should carry little weight, compare unit vectors using cosine similarity and handle empty tickets separately. Check your understanding What changes when you reverse the order of the features in only one vector? Last reviewed: 2026-12-16 Next → 1.2 Conditional probability"
+  },
+  {
+    "title": "Chapter 2 — Data and Python Workflows",
+    "url": "chapters/02-data-and-python-workflows/README.html",
+    "body": "Chapter 2 — Data and Python Workflows Build a dataset that recreates what the router knew at arrival time. Table of contents 2.1 Labels and observation units Choose one row per routing decision. A ticket may have many replies, and splitting replies independently lets the same incident appear on both sides of a test. 2.2 Features and preprocessing Fit transformations on the training partition. Persist the fitted values alongside the model so prediction uses the same units. 2.3 Time splits and leakage Simulate deployment by placing later decisions in the test set. Only use features available at the prediction timestamp. Homework Practice center Back to book"
+  },
+  {
+    "title": "2.2 Features and preprocessing",
+    "url": "chapters/02-data-and-python-workflows/features-and-preprocessing.html",
+    "body": "Back to chapter Back to book 2.2 Features and preprocessing Fit transformations on the training partition. Persist the fitted values alongside the model so prediction uses the same units. Worked example Training resolution times of 2, 4 and 6 hours have mean 4. Centering a new observation of 10 gives 6. Including that observation during fitting would move the mean to 5.5 and leak test information. Check your understanding Which transformation would you use for an unseen product category? Last reviewed: 2026-12-16 Next → 2.3 Time splits and leakage"
+  },
+  {
+    "title": "Chapter 2 lab — Data and Python Workflows",
+    "url": "chapters/02-data-and-python-workflows/homework/questions.html",
+    "body": "Back to chapter Back to book Chapter 2 lab — Data and Python Workflows Python exercise Implement center(train, values) in hw center.py. Subtract the training mean from every new value. Assume a nonempty training list. Run the examples from the repository root with Python 3.11 or later. Replace the starter exception and add a fourth test of your own. Design exercise Build a dataset that recreates what the router knew at arrival time. Explain your decision using a concrete ticket and one case where your approach could fail. Next → 3.1 Rules and baselines"
+  },
+  {
+    "title": "2.1 Labels and observation units",
+    "url": "chapters/02-data-and-python-workflows/labels-and-observation-units.html",
+    "body": "Back to chapter Back to book 2.1 Labels and observation units Choose one row per routing decision. A ticket may have many replies, and splitting replies independently lets the same incident appear on both sides of a test. Worked example A ticket opens in billing and ends in account recovery. Training on the first assignment reproduces the initial mistake. Training on the resolving team answers a different question. Write the label definition before exporting examples. Check your understanding How should a reopened ticket count if it concerns a different issue? Last reviewed: 2026-12-16 Next → 2.2 Features and preprocessing"
+  },
+  {
+    "title": "2.3 Time splits and leakage",
+    "url": "chapters/02-data-and-python-workflows/time-splits-and-leakage.html",
+    "body": "Back to chapter Back to book 2.3 Time splits and leakage Simulate deployment by placing later decisions in the test set. Only use features available at the prediction timestamp. Worked example A resolution tag written on Tuesday can perfectly predict the team that closed a Monday ticket. Replaying the query against a Monday snapshot removes that shortcut. Exclude tickets whose outcomes were still unknown at training time. Check your understanding How would you test performance on customers who have never appeared before? Last reviewed: 2026-12-16 Next → Chapter 2 lab"
+  },
+  {
+    "title": "Chapter 3 — Classical Machine Learning",
+    "url": "chapters/03-classical-machine-learning/README.html",
+    "body": "Chapter 3 — Classical Machine Learning Decide whether a learned routing model earns its extra complexity. Table of contents 3.1 Rules and baselines A baseline sets a measurable target. Compare a majority prediction with a simple keyword rule on the same held-out tickets. 3.2 Linear and logistic models Linear regression predicts a numeric target such as wait time. Logistic regression passes a weighted sum through a sigmoid to estimate a binary outcome probability. 3.3 Trees and ensembles Decision trees partition examples by asking threshold questions. A second split can give a feature different effects in different branches. Homework Practice accuracy Back to book"
+  },
+  {
+    "title": "Chapter 3 lab — Classical Machine Learning",
+    "url": "chapters/03-classical-machine-learning/homework/questions.html",
+    "body": "Back to chapter Back to book Chapter 3 lab — Classical Machine Learning Python exercise Implement accuracy(actual, predicted) in hw accuracy.py. Return the fraction of equal labels for aligned nonempty lists. Run the examples from the repository root with Python 3.11 or later. Replace the starter exception and add a fourth test of your own. Design exercise Decide whether a learned routing model earns its extra complexity. Explain your decision using a concrete ticket and one case where your approach could fail. Next → 4.1 Precision and recall"
+  },
+  {
+    "title": "3.2 Linear and logistic models",
+    "url": "chapters/03-classical-machine-learning/linear-and-logistic-models.html",
+    "body": "Back to chapter Back to book 3.2 Linear and logistic models Linear regression predicts a numeric target such as wait time. Logistic regression passes a weighted sum through a sigmoid to estimate a binary outcome probability. Worked example A logit of zero maps to 0.5. Adding a feature with weight ln(3) triples the odds, moving that prediction to 0.75. The same feature shifts a starting probability of 0.25 to 0.5. Check your understanding What happens to the odds when the feature appears twice in a count model? Last reviewed: 2026-12-16 Next → 3.3 Trees and ensembles"
+  },
+  {
+    "title": "3.1 Rules and baselines",
+    "url": "chapters/03-classical-machine-learning/rules-and-baselines.html",
+    "body": "Back to chapter Back to book 3.1 Rules and baselines A baseline sets a measurable target. Compare a majority prediction with a simple keyword rule on the same held-out tickets. Worked example If 90 of 100 tickets are routine, always predicting routine scores 90% accuracy and misses all ten urgent requests. Count misses and unnecessary escalations separately before selecting a winner. Check your understanding What baseline would capture an existing manual triage process? Last reviewed: 2026-12-16 Next → 3.2 Linear and logistic models"
+  },
+  {
+    "title": "3.3 Trees and ensembles",
+    "url": "chapters/03-classical-machine-learning/trees-and-ensembles.html",
+    "body": "Back to chapter Back to book 3.3 Trees and ensembles Decision trees partition examples by asking threshold questions. A second split can give a feature different effects in different branches. Worked example Split on product first, then check for the word charge. In a billing product this may signal a payment dispute. In a battery product it can mean a hardware issue. A random forest averages many trees trained with randomized inputs to reduce variance. Check your understanding Which validation slice would reveal a tree that memorized product IDs? Last reviewed: 2026-12-16 Next → Chapter 3 lab"
+  },
+  {
+    "title": "Chapter 4 — Evaluation and Experiment Design",
+    "url": "chapters/04-evaluation-and-experiment-design/README.html",
+    "body": "Chapter 4 — Evaluation and Experiment Design Select a threshold under a fixed review budget. Table of contents 4.1 Precision and recall Precision asks how many flags were correct. Recall asks how many relevant cases were found. Both depend on the chosen threshold. 4.2 Calibration and decisions A calibrated score of 0.2 means roughly one in five comparable cases is positive. Calibration makes expected costs easier to compare. 4.3 Validation and uncertainty Use validation data to choose a model and reserve a final test for the selected design. Compare candidates on matched examples. Homework Practice review Back to book"
+  },
+  {
+    "title": "4.2 Calibration and decisions",
+    "url": "chapters/04-evaluation-and-experiment-design/calibration-and-decisions.html",
+    "body": "Back to chapter Back to book 4.2 Calibration and decisions A calibrated score of 0.2 means roughly one in five comparable cases is positive. Calibration makes expected costs easier to compare. Worked example If a review costs 2 units and always prevents a missed incident costing 20, review whenever probability exceeds 0.1. At equality the expected costs match. Scarce review capacity adds a separate ranking constraint. Check your understanding How does the threshold change if review prevents only half the incidents? Last reviewed: 2026-12-16 Next → 4.3 Validation and uncertainty"
+  },
+  {
+    "title": "Chapter 4 lab — Evaluation and Experiment Design",
+    "url": "chapters/04-evaluation-and-experiment-design/homework/questions.html",
+    "body": "Back to chapter Back to book Chapter 4 lab — Evaluation and Experiment Design Python exercise Implement review(scores, threshold) in hw review.py. Return zero-based indices of scores at or above the threshold in input order. Run the examples from the repository root with Python 3.11 or later. Replace the starter exception and add a fourth test of your own. Design exercise Select a threshold under a fixed review budget. Explain your decision using a concrete ticket and one case where your approach could fail. Next → 5.1 Tensors and layers"
+  },
+  {
+    "title": "4.1 Precision and recall",
+    "url": "chapters/04-evaluation-and-experiment-design/precision-and-recall.html",
+    "body": "Back to chapter Back to book 4.1 Precision and recall Precision asks how many flags were correct. Recall asks how many relevant cases were found. Both depend on the chosen threshold. Worked example A reviewer sees 20 tickets with 15 true positives. Five more urgent tickets were missed. Precision and recall both equal 75%. Adding ten flags that catch all five misses raises recall to 100% and lowers precision to two thirds. Check your understanding How many reviews per day can the team sustain? Last reviewed: 2026-12-16 Next → 4.2 Calibration and decisions"
+  },
+  {
+    "title": "4.3 Validation and uncertainty",
+    "url": "chapters/04-evaluation-and-experiment-design/validation-and-uncertainty.html",
+    "body": "Back to chapter Back to book 4.3 Validation and uncertainty Use validation data to choose a model and reserve a final test for the selected design. Compare candidates on matched examples. Worked example Two routers each get 90 of 100 cases right. They could fail on identical tickets or on disjoint groups. Resample paired outcomes by customer to estimate uncertainty when tickets from a customer are correlated. Check your understanding Which paired disagreements would you inspect before choosing a router? Last reviewed: 2026-12-16 Next → Chapter 4 lab"
+  },
+  {
+    "title": "Chapter 5 — Deep Learning",
+    "url": "chapters/05-deep-learning/README.html",
+    "body": "Chapter 5 — Deep Learning Trace a neural classifier from input tensors to parameter updates. Table of contents 5.1 Tensors and layers A batch groups examples along one axis. A dense layer applies the same weight matrix and bias to every row. 5.2 Activations and backpropagation Stacked affine layers collapse into one affine transformation. An activation such as ReLU introduces a nonlinear step. Backpropagation combines local derivatives by the chain rule. 5.3 Training and regularization Run a forward pass, compute loss, clear old gradients, backpropagate and step the optimizer. Compare validation loss after each epoch in evaluation mode. Homework Practice relu Back to book"
+  },
+  {
+    "title": "5.2 Activations and backpropagation",
+    "url": "chapters/05-deep-learning/activations-and-backpropagation.html",
+    "body": "Back to chapter Back to book 5.2 Activations and backpropagation Stacked affine layers collapse into one affine transformation. An activation such as ReLU introduces a nonlinear step. Backpropagation combines local derivatives by the chain rule. Worked example For y = ReLU(2x − 1), x = 2 gives y = 3 and derivative 2. At x = 0 the derivative is zero, so this example sends no gradient through the inactive unit. Check your understanding What fraction of a batch activates this unit for inputs −1, 0, 1 and 2? Last reviewed: 2026-12-16 Next → 5.3 Training and regularization"
+  },
+  {
+    "title": "Chapter 5 lab — Deep Learning",
+    "url": "chapters/05-deep-learning/homework/questions.html",
+    "body": "Back to chapter Back to book Chapter 5 lab — Deep Learning Python exercise Implement relu(values) in hw relu.py. Apply the rectified linear activation to a list of numbers. Run the examples from the repository root with Python 3.11 or later. Replace the starter exception and add a fourth test of your own. Design exercise Trace a neural classifier from input tensors to parameter updates. Explain your decision using a concrete ticket and one case where your approach could fail. Next → 6.1 Embeddings and similarity"
+  },
+  {
+    "title": "5.1 Tensors and layers",
+    "url": "chapters/05-deep-learning/tensors-and-layers.html",
+    "body": "Back to chapter Back to book 5.1 Tensors and layers A batch groups examples along one axis. A dense layer applies the same weight matrix and bias to every row. Worked example Multiplying a 32 by 8 input by an 8 by 4 matrix produces 32 rows of four logits. The layer learns 32 weights and four biases. Doubling batch size doubles output rows while keeping 36 parameters. Check your understanding How many parameters are needed for six queues? Last reviewed: 2026-12-16 Next → 5.2 Activations and backpropagation"
+  },
+  {
+    "title": "5.3 Training and regularization",
+    "url": "chapters/05-deep-learning/training-and-regularization.html",
+    "body": "Back to chapter Back to book 5.3 Training and regularization Run a forward pass, compute loss, clear old gradients, backpropagate and step the optimizer. Compare validation loss after each epoch in evaluation mode. Worked example Training loss drops from 0.6 to 0.2 while validation loss reaches 0.4 and then rises to 0.7. Save the checkpoint at the validation minimum. Investigate duplicates and distribution shifts before attributing every gap to overfitting. Check your understanding How would you verify that the network can learn a single tiny batch? Last reviewed: 2026-12-16 Next → Chapter 5 lab"
+  },
+  {
+    "title": "Chapter 6 — Representation Learning",
+    "url": "chapters/06-representation-learning/README.html",
+    "body": "Chapter 6 — Representation Learning Find related tickets even when customers use different words. Table of contents 6.1 Embeddings and similarity An embedding maps an item into a numeric vector. Training determines which similarities the geometry preserves. Compare retrieval against labeled examples. 6.2 Clustering and anomaly detection K-means assigns each point to its nearest centroid and recomputes each centroid as the mean of its assigned points. 6.3 Contrastive learning A contrastive objective encourages matched items to score above mismatches. The choice of negative examples shapes what a model learns to distinguish. Homework Practice nearest Back to book"
+  },
+  {
+    "title": "6.2 Clustering and anomaly detection",
+    "url": "chapters/06-representation-learning/clustering-and-anomaly-detection.html",
+    "body": "Back to chapter Back to book 6.2 Clustering and anomaly detection K-means assigns each point to its nearest centroid and recomputes each centroid as the mean of its assigned points. Worked example For one-dimensional ticket durations 1, 2, 9 and 12, initial centers 1 and 9 give clusters (1, 2) and (9, 12). The next centers are 1.5 and 10.5. A distant point warrants inspection before you call it an incident. Check your understanding What happens if you add a single duration of 500? Last reviewed: 2026-12-16 Next → 6.3 Contrastive learning"
+  },
+  {
+    "title": "6.3 Contrastive learning",
+    "url": "chapters/06-representation-learning/contrastive-learning.html",
+    "body": "Back to chapter Back to book 6.3 Contrastive learning A contrastive objective encourages matched items to score above mismatches. The choice of negative examples shapes what a model learns to distinguish. Worked example Pair a refund question with the correct policy. A shipping document is an easy negative. A refund policy for a different region is harder. Check that both policies cannot legitimately answer the same query before training. Check your understanding How would you build a test set that separates semantic similarity from regional correctness? Last reviewed: 2026-12-16 Next → Chapter 6 lab"
+  },
+  {
+    "title": "6.1 Embeddings and similarity",
+    "url": "chapters/06-representation-learning/embeddings-and-similarity.html",
+    "body": "Back to chapter Back to book 6.1 Embeddings and similarity An embedding maps an item into a numeric vector. Training determines which similarities the geometry preserves. Compare retrieval against labeled examples. Worked example For query (1, 0), candidates (3, 4) and (1, 0) score 3 and 1 by dot product. Cosine similarity gives 0.6 and 1. Direction and magnitude produce different rankings. Check your understanding Which ranking would you trust if magnitude mostly reflects document length? Last reviewed: 2026-12-16 Next → 6.2 Clustering and anomaly detection"
+  },
+  {
+    "title": "Chapter 6 lab — Representation Learning",
+    "url": "chapters/06-representation-learning/homework/questions.html",
+    "body": "Back to chapter Back to book Chapter 6 lab — Representation Learning Python exercise Implement nearest(points, center) in hw nearest.py. Return the closest number to center from a nonempty list. Keep the first tie. Run the examples from the repository root with Python 3.11 or later. Replace the starter exception and add a fourth test of your own. Design exercise Find related tickets even when customers use different words. Explain your decision using a concrete ticket and one case where your approach could fail. Next → 7.1 Tokenization and context"
+  },
+  {
+    "title": "Chapter 7 — Transformers and Language Models",
+    "url": "chapters/07-transformers-and-language-models/README.html",
+    "body": "Chapter 7 — Transformers and Language Models Explain how a model generates a response one token at a time. Table of contents 7.1 Tokenization and context Tokenizers divide text into units from a vocabulary. The prompt, retrieved passages and generated output compete for space in a shared context window. 7.2 Attention and position Each attention head compares a query with keys, scales the scores and applies softmax to weight the values. A causal mask prevents access to future tokens. 7.3 Pretraining and decoding Next-token training rewards probability assigned to the observed continuation. During generation each selected token becomes part of the next input. Homework Practice remaining Back to book"
+  },
+  {
+    "title": "7.2 Attention and position",
+    "url": "chapters/07-transformers-and-language-models/attention-and-position.html",
+    "body": "Back to chapter Back to book 7.2 Attention and position Each attention head compares a query with keys, scales the scores and applies softmax to weight the values. A causal mask prevents access to future tokens. Worked example For two allowed scores 0 and ln(3), exponentiation yields 1 and 3. The normalized weights are 0.25 and 0.75. With scalar values 4 and 8, the weighted result is 7. Positional information helps distinguish payment before delivery from delivery before payment. Check your understanding What does the head return if the second token is masked? Last reviewed: 2026-12-16 Next → 7.3 Pretraining and decoding"
+  },
+  {
+    "title": "Chapter 7 lab — Transformers and Language Models",
+    "url": "chapters/07-transformers-and-language-models/homework/questions.html",
+    "body": "Back to chapter Back to book Chapter 7 lab — Transformers and Language Models Python exercise Implement remaining(window, prompt, reserve) in hw remaining.py. Compute the nonnegative token budget left for evidence. Run the examples from the repository root with Python 3.11 or later. Replace the starter exception and add a fourth test of your own. Design exercise Explain how a model generates a response one token at a time. Explain your decision using a concrete ticket and one case where your approach could fail. Next → 8.1 Chunking and indexing"
+  },
+  {
+    "title": "7.3 Pretraining and decoding",
+    "url": "chapters/07-transformers-and-language-models/pretraining-and-decoding.html",
+    "body": "Back to chapter Back to book 7.3 Pretraining and decoding Next-token training rewards probability assigned to the observed continuation. During generation each selected token becomes part of the next input. Worked example If two candidate tokens have odds 3 to 1, dividing their logits by temperature 0.5 squares those odds to 9 to 1. A sharper distribution can still favor an incorrect policy date. Check your understanding Why might a deterministic decoder repeat the same factual mistake? Last reviewed: 2026-12-16 Next → Chapter 7 lab"
+  },
+  {
+    "title": "7.1 Tokenization and context",
+    "url": "chapters/07-transformers-and-language-models/tokenization-and-context.html",
+    "body": "Back to chapter Back to book 7.1 Tokenization and context Tokenizers divide text into units from a vocabulary. The prompt, retrieved passages and generated output compete for space in a shared context window. Worked example With an 8,000-token window, 1,200 tokens of instructions and history plus 800 reserved for output leave 6,000 for evidence before formatting overhead. Measure the final serialized prompt with the deployed tokenizer. Check your understanding Which messages should survive when a long conversation reaches the limit? Last reviewed: 2026-12-16 Next → 7.2 Attention and position"
+  },
+  {
+    "title": "Chapter 8 — Retrieval-Augmented Generation",
+    "url": "chapters/08-retrieval-augmented-generation/README.html",
+    "body": "Chapter 8 — Retrieval-Augmented Generation Ground a draft response in the right version of a support policy. Table of contents 8.1 Chunking and indexing Split a document where its meaning changes. Keep source ID, revision and section title with each passage so readers can check citations. 8.2 Hybrid retrieval and reranking Lexical retrieval matches identifiers precisely. Vector retrieval can find paraphrases. Reciprocal rank fusion combines ordered lists without assuming comparable raw scores. 8.3 Evidence and abstention Measure retrieval separately from answer quality. Check whether each factual claim follows from the cited version and whether the evidence covers the question. Homework Practice hit at k Back to book"
+  },
+  {
+    "title": "8.1 Chunking and indexing",
+    "url": "chapters/08-retrieval-augmented-generation/chunking-and-indexing.html",
+    "body": "Back to chapter Back to book 8.1 Chunking and indexing Split a document where its meaning changes. Keep source ID, revision and section title with each passage so readers can check citations. Worked example A table says 30 days and its heading says unopened items. Storing the row alone loses the condition. Include the heading in the indexed text and retain a link to the full table. Check your understanding How would you replace the old passages after a policy update? Last reviewed: 2026-12-16 Next → 8.2 Hybrid retrieval and reranking"
+  },
+  {
+    "title": "8.3 Evidence and abstention",
+    "url": "chapters/08-retrieval-augmented-generation/evidence-and-abstention.html",
+    "body": "Back to chapter Back to book 8.3 Evidence and abstention Measure retrieval separately from answer quality. Check whether each factual claim follows from the cited version and whether the evidence covers the question. Worked example A policy covers returns in Canada. A customer asks about Australia. Even a perfectly quoted Canadian passage leaves the question unanswered. Request the applicable policy or hand the case to a reviewer. Check your understanding How would you distinguish missing documentation from a retrieval failure? Last reviewed: 2026-12-16 Next → Chapter 8 lab"
+  },
+  {
+    "title": "Chapter 8 lab — Retrieval-Augmented Generation",
+    "url": "chapters/08-retrieval-augmented-generation/homework/questions.html",
+    "body": "Back to chapter Back to book Chapter 8 lab — Retrieval-Augmented Generation Python exercise Implement hit at k(ranked, relevant, k) in hw hit at k.py. Return whether any of the first k IDs appears in relevant. Assume k is nonnegative. Run the examples from the repository root with Python 3.11 or later. Replace the starter exception and add a fourth test of your own. Design exercise Ground a draft response in the right version of a support policy. Explain your decision using a concrete ticket and one case where your approach could fail. Next → 9.1 Prompt design and structured outputs"
+  },
+  {
+    "title": "8.2 Hybrid retrieval and reranking",
+    "url": "chapters/08-retrieval-augmented-generation/hybrid-retrieval-and-reranking.html",
+    "body": "Back to chapter Back to book 8.2 Hybrid retrieval and reranking Lexical retrieval matches identifiers precisely. Vector retrieval can find paraphrases. Reciprocal rank fusion combines ordered lists without assuming comparable raw scores. Worked example With a smoothing constant of 60, a passage ranked second in both lists receives 2/62. A passage ranked first in only one list receives 1/61. Rerank a small candidate pool using the complete question and passage. Check your understanding Can a reranker recover a document missing from the candidate pool? Last reviewed: 2026-12-16 Next → 8.3 Evidence and abstention"
+  },
+  {
+    "title": "Chapter 9 — AI Applications and Agents",
+    "url": "chapters/09-ai-applications-and-agents/README.html",
+    "body": "Chapter 9 — AI Applications and Agents Turn an answer generator into a bounded support workflow. Table of contents 9.1 Prompt design and structured outputs Define the task, input fields, allowed outputs and examples. Validate the model response before downstream code uses it. 9.2 Tool calls and state Separate the proposed action from the application that executes it. Record the state after each completed step so a retry can resume safely. 9.3 Agent loops and stopping rules Use a loop when the next observation genuinely affects the next step. Bound the number of calls, elapsed time and spending. Homework Practice can call Back to book"
+  },
+  {
+    "title": "9.3 Agent loops and stopping rules",
+    "url": "chapters/09-ai-applications-and-agents/agent-loops-and-stopping-rules.html",
+    "body": "Back to chapter Back to book 9.3 Agent loops and stopping rules Use a loop when the next observation genuinely affects the next step. Bound the number of calls, elapsed time and spending. Worked example An assistant searches twice and receives the same policy revision both times. If the missing condition is the purchase date, ask the customer for that date. Another identical search adds cost without evidence. Check your understanding How should the workflow end when a tool keeps timing out? Last reviewed: 2026-12-16 Next → Chapter 9 lab"
+  },
+  {
+    "title": "Chapter 9 lab — AI Applications and Agents",
+    "url": "chapters/09-ai-applications-and-agents/homework/questions.html",
+    "body": "Back to chapter Back to book Chapter 9 lab — AI Applications and Agents Python exercise Implement can call(used, limit, remaining, cost) in hw can call.py. Allow a call only below the call limit and within the remaining budget. Run the examples from the repository root with Python 3.11 or later. Replace the starter exception and add a fourth test of your own. Design exercise Turn an answer generator into a bounded support workflow. Explain your decision using a concrete ticket and one case where your approach could fail. Next → 10.1 Error analysis and datasets"
+  },
+  {
+    "title": "9.1 Prompt design and structured outputs",
+    "url": "chapters/09-ai-applications-and-agents/prompt-design-and-structured-outputs.html",
+    "body": "Back to chapter Back to book 9.1 Prompt design and structured outputs Define the task, input fields, allowed outputs and examples. Validate the model response before downstream code uses it. Worked example A router returns a queue name and evidence IDs. A response containing a valid queue and an invented document ID can pass a basic type check. Verify membership against the retrieved set. Check your understanding What response should represent a ticket with two equally plausible queues? Last reviewed: 2026-12-16 Next → 9.2 Tool calls and state"
+  },
+  {
+    "title": "9.2 Tool calls and state",
+    "url": "chapters/09-ai-applications-and-agents/tool-calls-and-state.html",
+    "body": "Back to chapter Back to book 9.2 Tool calls and state Separate the proposed action from the application that executes it. Record the state after each completed step so a retry can resume safely. Worked example A draft is created but the client times out. Reusing a stable operation ID lets the server return the existing draft on retry. A new ID on each attempt can create duplicates. Check your understanding Which fields identify one operation across retries? Last reviewed: 2026-12-16 Next → 9.3 Agent loops and stopping rules"
+  },
+  {
+    "title": "Chapter 10 — Model Adaptation and Evaluation",
+    "url": "chapters/10-model-adaptation-and-evaluation/README.html",
+    "body": "Chapter 10 — Model Adaptation and Evaluation Choose between improving retrieval, changing instructions and training a model. Table of contents 10.1 Error analysis and datasets Classify failures by the earliest step where a correct result became impossible. Use this breakdown to prioritize experiments. 10.2 Fine-tuning and low-rank adaptation Supervised fine-tuning teaches behavior from curated input and output pairs. Low-rank adaptation models a weight update as a product of two smaller trainable matrices. 10.3 Human and automated evaluation Use deterministic checks for measurable constraints and a written rubric for judgment. Randomize candidate order and compare reviewers on a shared sample. Homework Practice adapter size Back to book"
+  },
+  {
+    "title": "10.1 Error analysis and datasets",
+    "url": "chapters/10-model-adaptation-and-evaluation/error-analysis-and-datasets.html",
+    "body": "Back to chapter Back to book 10.1 Error analysis and datasets Classify failures by the earliest step where a correct result became impossible. Use this breakdown to prioritize experiments. Worked example Among 40 bad drafts, 25 lacked the right policy, 10 misread available evidence and five broke the format. Fixing formatting alone can directly repair at most five of these failures. Check your understanding How would you replay the same cases with perfect evidence? Last reviewed: 2026-12-16 Next → 10.2 Fine-tuning and low-rank adaptation"
+  },
+  {
+    "title": "10.2 Fine-tuning and low-rank adaptation",
+    "url": "chapters/10-model-adaptation-and-evaluation/fine-tuning-and-low-rank-adaptation.html",
+    "body": "Back to chapter Back to book 10.2 Fine-tuning and low-rank adaptation Supervised fine-tuning teaches behavior from curated input and output pairs. Low-rank adaptation models a weight update as a product of two smaller trainable matrices. Worked example For a 1,024 by 1,024 weight matrix, a rank-eight update uses 1,024 × 8 + 8 × 1,024 = 16,384 trainable values. The original 1,048,576 weights remain present and frozen. Check your understanding Which examples should stay out of training to test generalization to new customers? Last reviewed: 2026-12-16 Next → 10.3 Human and automated evaluation"
+  },
+  {
+    "title": "Chapter 10 lab — Model Adaptation and Evaluation",
+    "url": "chapters/10-model-adaptation-and-evaluation/homework/questions.html",
+    "body": "Back to chapter Back to book Chapter 10 lab — Model Adaptation and Evaluation Python exercise Implement adapter size(inputs, outputs, rank) in hw adapter size.py. Count trainable values in two low-rank factors without biases. Run the examples from the repository root with Python 3.11 or later. Replace the starter exception and add a fourth test of your own. Design exercise Choose between improving retrieval, changing instructions and training a model. Explain your decision using a concrete ticket and one case where your approach could fail. Next → 11.1 Latency and batching"
+  },
+  {
+    "title": "10.3 Human and automated evaluation",
+    "url": "chapters/10-model-adaptation-and-evaluation/human-and-automated-evaluation.html",
+    "body": "Back to chapter Back to book 10.3 Human and automated evaluation Use deterministic checks for measurable constraints and a written rubric for judgment. Randomize candidate order and compare reviewers on a shared sample. Worked example Two reviewers agree on 45 of 50 drafts. All five disagreements concern partial refunds. Add worked examples for that category and score a new batch before trusting a model judge. Check your understanding What would 90% agreement hide if almost every draft were acceptable? Last reviewed: 2026-12-16 Next → Chapter 10 lab"
+  },
+  {
+    "title": "Chapter 11 — Inference and MLOps",
+    "url": "chapters/11-inference-and-mlops/README.html",
+    "body": "Chapter 11 — Inference and MLOps Operate the service under changing traffic and data. Table of contents 11.1 Latency and batching Track queue time, time to first token and completion time separately. Batching spreads computation across requests but can add waiting time. 11.2 Versioning and rollouts Version the model, tokenizer, instructions, index and application together. Keep a reproducible configuration for each experiment. 11.3 Monitoring and drift Monitor input mix and outcomes by segment. A change in inputs is a reason to investigate. Delayed labels help determine whether quality changed. Homework Practice latency ms Back to book"
+  },
+  {
+    "title": "Chapter 11 lab — Inference and MLOps",
+    "url": "chapters/11-inference-and-mlops/homework/questions.html",
+    "body": "Back to chapter Back to book Chapter 11 lab — Inference and MLOps Python exercise Implement latency ms(first ms, extra tokens, tokens per second) in hw latency ms.py. Estimate total milliseconds given a positive generation rate. Run the examples from the repository root with Python 3.11 or later. Replace the starter exception and add a fourth test of your own. Design exercise Operate the service under changing traffic and data. Explain your decision using a concrete ticket and one case where your approach could fail. Next → 12.1 Privacy and data boundaries"
+  },
+  {
+    "title": "11.1 Latency and batching",
+    "url": "chapters/11-inference-and-mlops/latency-and-batching.html",
+    "body": "Back to chapter Back to book 11.1 Latency and batching Track queue time, time to first token and completion time separately. Batching spreads computation across requests but can add waiting time. Worked example At 40 output tokens per second, 200 additional tokens take five seconds after the first token. Cutting queue delay by 100 milliseconds helps responsiveness while shorter drafts can save seconds. Check your understanding Which metric would a user notice first with streamed output? Last reviewed: 2026-12-16 Next → 11.2 Versioning and rollouts"
+  },
+  {
+    "title": "11.3 Monitoring and drift",
+    "url": "chapters/11-inference-and-mlops/monitoring-and-drift.html",
+    "body": "Back to chapter Back to book 11.3 Monitoring and drift Monitor input mix and outcomes by segment. A change in inputs is a reason to investigate. Delayed labels help determine whether quality changed. Worked example English tickets score 90% and French tickets 70%. Increasing the French share from 10% to 50% lowers the combined score from 88% to 80% even if both segment scores stay fixed. Check your understanding How would you report a quality trend with the original traffic mix held constant? Last reviewed: 2026-12-16 Next → Chapter 11 lab"
+  },
+  {
+    "title": "11.2 Versioning and rollouts",
+    "url": "chapters/11-inference-and-mlops/versioning-and-rollouts.html",
+    "body": "Back to chapter Back to book 11.2 Versioning and rollouts Version the model, tokenizer, instructions, index and application together. Keep a reproducible configuration for each experiment. Worked example A new index ships with a new model and citation quality drops. Replay the same cases across the four old and new combinations. This reveals whether performance falls only when both changes are active. Check your understanding What would you record to reproduce a single bad draft? Last reviewed: 2026-12-16 Next → 11.3 Monitoring and drift"
+  },
+  {
+    "title": "Chapter 12 — Responsible AI and System Design",
+    "url": "chapters/12-responsible-ai-and-system-design/README.html",
+    "body": "Chapter 12 — Responsible AI and System Design Decide whether the assistant is ready for a limited release. Table of contents 12.1 Privacy and data boundaries Trace which fields travel through the application, model, logs and review queue. Remove unnecessary fields before persistence and define how updates propagate. 12.2 Fairness and oversight Measure service quality across meaningful user groups. Include denominators and explain the consequence of each error to the people affected. 12.3 Capstone design review Design a workflow from ticket arrival to a reviewer-approved draft. Specify a baseline, failure budget, release criteria and rollback owner. Homework Practice net seconds Back to book"
+  },
+  {
+    "title": "12.3 Capstone design review",
+    "url": "chapters/12-responsible-ai-and-system-design/capstone-design-review.html",
+    "body": "Back to chapter Back to book 12.3 Capstone design review Design a workflow from ticket arrival to a reviewer-approved draft. Specify a baseline, failure budget, release criteria and rollback owner. Worked example In a pilot of 500 tickets, drafting saves 30 seconds each but 25 corrections cost four extra minutes each. Gross savings are 250 minutes. Net savings are 150 minutes before infrastructure costs. A separate quality gate should still block unsupported claims. Check your understanding Write a one-page release decision. Include one outcome that forces rollback even if the team saves time. Last reviewed: 2026-12-16 Next → Chapter 12 lab"
+  },
+  {
+    "title": "12.2 Fairness and oversight",
+    "url": "chapters/12-responsible-ai-and-system-design/fairness-and-oversight.html",
+    "body": "Back to chapter Back to book 12.2 Fairness and oversight Measure service quality across meaningful user groups. Include denominators and explain the consequence of each error to the people affected. Worked example A router misses 2 of 100 urgent requests in one language and 2 of 10 in another. Equal miss counts conceal rates of 2% and 20%. Review the smaller sample and collect more cases before drawing a stable conclusion. Check your understanding How could you detect a queue where reviewers always accept suggestions without reading them? Last reviewed: 2026-12-16 Next → 12.3 Capstone design review"
+  },
+  {
+    "title": "Chapter 12 lab — Responsible AI and System Design",
+    "url": "chapters/12-responsible-ai-and-system-design/homework/questions.html",
+    "body": "Back to chapter Back to book Chapter 12 lab — Responsible AI and System Design Python exercise Implement net seconds(tickets, saved, corrections, penalty) in hw net seconds.py. Compute total time saved in seconds after corrections. All durations are seconds. Run the examples from the repository root with Python 3.11 or later. Replace the starter exception and add a fourth test of your own. Design exercise Decide whether the assistant is ready for a limited release. Explain your decision using a concrete ticket and one case where your approach could fail. Next → Return to book index"
+  },
+  {
+    "title": "12.1 Privacy and data boundaries",
+    "url": "chapters/12-responsible-ai-and-system-design/privacy-and-data-boundaries.html",
+    "body": "Back to chapter Back to book 12.1 Privacy and data boundaries Trace which fields travel through the application, model, logs and review queue. Remove unnecessary fields before persistence and define how updates propagate. Worked example A customer email appears in the ticket, its search snippet and a saved review example. Editing the ticket leaves two copies behind. Use stable source IDs to locate derived records. Check your understanding Which evaluations could use fictional tickets instead of raw customer text? Last reviewed: 2026-12-16 Next → 12.2 Fairness and oversight"
+  }
+]
