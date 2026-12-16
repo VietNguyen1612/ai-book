@@ -6,7 +6,18 @@ A customer writes, “I was charged twice and the app keeps crashing.” Which t
 
 ## How to use this book
 
-Follow one support desk from its first keyword rule to a release review. Each chapter has three short lessons and a Python lab. You need basic Python and no paid API or GPU. The numbers in the examples are illustrative.
+Follow one support desk from its first keyword rule to a release review. Each chapter has three lessons and a Python lab. You need basic Python and no paid API or GPU. The numbers in the examples are illustrative.
+
+Every lesson follows the same structure:
+
+- **Learning objectives**: what you will be able to do afterwards.
+- **Core ideas**: definitions, formulas and diagrams, introduced through the support-desk story.
+- **Worked example**: the lesson's main calculation, done step by step so that you can check every number.
+- **In Python**: a short, runnable snippet that uses only the standard library.
+- **Common pitfalls** and **key takeaways**.
+- **Check your understanding**: questions with hidden answers.
+
+Each chapter page lists its prerequisites and key terms. Each lab adds hints, stretch goals, practice problems with worked answers, and a guided design exercise. Plan on about one to two hours per lesson and one to one and a half hours per lab.
 
 ## Part I — Foundations
 
