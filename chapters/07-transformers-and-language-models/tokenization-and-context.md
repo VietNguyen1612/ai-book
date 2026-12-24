@@ -77,7 +77,7 @@ When history grows past its budget, choose deliberately what survives:
 - **Drop** pleasantries, superseded drafts and tool outputs that have been incorporated into later steps.
 - **Keep the most recent turns** verbatim, because they carry the current question.
 
-Record what was dropped or summarized. When a reply goes wrong, you need to know what the model actually saw.
+Lesson 9.4 extends these rules to agents, whose context grows with every tool call. Record what was dropped or summarized. When a reply goes wrong, you need to know what the model actually saw.
 
 ## In Python
 

@@ -6,7 +6,7 @@ A customer writes, “I was charged twice and the app keeps crashing.” Which t
 
 ## How to use this book
 
-Follow one support desk from its first keyword rule to a release review. Each chapter has three lessons and a Python lab. You need basic Python and no paid API or GPU. The numbers in the examples are illustrative.
+Follow one support desk from its first keyword rule to a release review. Each chapter has three to five lessons and a Python lab. You need basic Python and no paid API or GPU. The numbers in the examples are illustrative.
 
 Every lesson follows the same structure:
 
@@ -86,6 +86,8 @@ Explain how a model generates a response one token at a time.
 - [7.1 Tokenization and context](chapters/07-transformers-and-language-models/tokenization-and-context.md)
 - [7.2 Attention and position](chapters/07-transformers-and-language-models/attention-and-position.md)
 - [7.3 Pretraining and decoding](chapters/07-transformers-and-language-models/pretraining-and-decoding.md)
+- [7.4 Transformer blocks and mixture of experts](chapters/07-transformers-and-language-models/transformer-blocks-and-experts.md)
+- [7.5 Reasoning and multimodal models](chapters/07-transformers-and-language-models/reasoning-and-multimodal-models.md)
 - [Chapter 7 lab](chapters/07-transformers-and-language-models/homework/questions.md)
 
 ## Part IV — Building AI applications
@@ -106,6 +108,8 @@ Turn an answer generator into a bounded support workflow.
 - [9.1 Prompt design and structured outputs](chapters/09-ai-applications-and-agents/prompt-design-and-structured-outputs.md)
 - [9.2 Tool calls and state](chapters/09-ai-applications-and-agents/tool-calls-and-state.md)
 - [9.3 Agent loops and stopping rules](chapters/09-ai-applications-and-agents/agent-loops-and-stopping-rules.md)
+- [9.4 Context, memory and MCP](chapters/09-ai-applications-and-agents/context-memory-and-mcp.md)
+- [9.5 Prompt injection and sandboxing](chapters/09-ai-applications-and-agents/prompt-injection-and-sandboxing.md)
 - [Chapter 9 lab](chapters/09-ai-applications-and-agents/homework/questions.md)
 
 ## Part V — Production and responsible design
@@ -126,6 +130,7 @@ Operate the service under changing traffic and data.
 - [11.1 Latency and batching](chapters/11-inference-and-mlops/latency-and-batching.md)
 - [11.2 Versioning and rollouts](chapters/11-inference-and-mlops/versioning-and-rollouts.md)
 - [11.3 Monitoring and drift](chapters/11-inference-and-mlops/monitoring-and-drift.md)
+- [11.4 Quantization, distillation and speculative decoding](chapters/11-inference-and-mlops/smaller-and-faster-models.md)
 - [Chapter 11 lab](chapters/11-inference-and-mlops/homework/questions.md)
 
 ### [12. Responsible AI and System Design](chapters/12-responsible-ai-and-system-design/README.md)
@@ -134,5 +139,6 @@ Decide whether the assistant is ready for a limited release.
 
 - [12.1 Privacy and data boundaries](chapters/12-responsible-ai-and-system-design/privacy-and-data-boundaries.md)
 - [12.2 Fairness and oversight](chapters/12-responsible-ai-and-system-design/fairness-and-oversight.md)
-- [12.3 Capstone design review](chapters/12-responsible-ai-and-system-design/capstone-design-review.md)
+- [12.3 Regulation and documentation](chapters/12-responsible-ai-and-system-design/regulation-and-documentation.md)
+- [12.4 Capstone design review](chapters/12-responsible-ai-and-system-design/capstone-design-review.md)
 - [Chapter 12 lab](chapters/12-responsible-ai-and-system-design/homework/questions.md)

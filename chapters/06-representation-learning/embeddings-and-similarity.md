@@ -82,7 +82,7 @@ Never assume an embedding model fits your domain. Build a small labeled set:
 - **Pairs** labeled duplicate / not duplicate (for de-duplication), or
 - **Queries** with their known relevant documents (for retrieval).
 
-Then measure what you will use. For retrieval, that is **recall@k**: the fraction of queries whose relevant item appears in the top k. For duplicate detection, it is precision and recall at a chosen similarity threshold. Comparing two or three embedding models on 100–200 labeled queries is often enough to see a clear winner, and it is far more informative than a public leaderboard.
+Then measure what you will use. For retrieval, that is **recall@k**: the fraction of a query's relevant items that appear in the top k, averaged over queries. When each query has exactly one relevant item, as in this chapter, it is simply the share of queries whose relevant item appears in the top k. For duplicate detection, it is precision and recall at a chosen similarity threshold. Comparing two or three embedding models on 100–200 labeled queries is often enough to see a clear winner, and it is far more informative than a public leaderboard.
 
 ## In Python
 
@@ -109,7 +109,7 @@ print(top_k([1, 0], docs, 2, score=dot))     # ['A', 'B']
 print(top_k([1, 0], docs, 2, score=cosine))  # ['B', 'A']
 
 
-def recall_at_k(queries, relevant, docs, k):
+def recall_at_k(queries, relevant, docs, k):  # one relevant document per query
     hits = sum(relevant[q] in top_k(vec, docs, k) for q, vec in queries.items())
     return hits / len(queries)
 

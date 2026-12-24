@@ -13,7 +13,7 @@ After this lesson you can:
 - explain how BM25 scores documents and when it beats embeddings, and the reverse;
 - fuse ranked lists with reciprocal rank fusion and compute fused scores by hand;
 - describe a cross-encoder reranker and why it runs on a small candidate pool;
-- evaluate retrieval with recall@k and MRR, stage by stage.
+- evaluate retrieval with hit rate@k, recall@k and MRR, stage by stage.
 
 ## Lexical retrieval: BM25
 
@@ -79,9 +79,12 @@ The candidate pool size is a trade-off. A bigger pool raises the chance that the
 
 Label a set of real questions with their relevant chunk IDs, then measure at each stage:
 
-- **recall@k**: the fraction of questions with at least one relevant chunk in the top k. Measure it at the candidate-pool size (did we find it at all?) and at the prompt size (did it make the cut?).
+- **Hit rate@k**: the fraction of questions with *at least one* relevant chunk in the top k. Use it when a single good chunk is enough to answer.
+- **Recall@k**: for each question, the fraction of its relevant chunks in the top k, averaged over questions. Use it when an answer needs several chunks, such as a rule and its exception.
 - **MRR (mean reciprocal rank)**: the average of 1 / rank of the first relevant chunk, which rewards putting it first.
-- **Precision@k** if several relevant chunks may exist.
+- **Precision@k**: the fraction of the top k that is relevant, which shows how much of the prompt is spent on noise.
+
+If every question has exactly one relevant chunk, hit rate@k and recall@k are the same number. If some have several, hit rate is the more forgiving of the two, so say which one you report. Measure at the candidate-pool size (did we find it at all?) and at the prompt size (did it make the cut?).
 
 Stage-wise numbers tell you where to invest. If recall@50 is 0.98 but recall@5 after reranking is 0.70, improve the reranker. If recall@50 is 0.75, no reranker can help: fix chunking, add synonyms, or adjust the retrievers.
 
@@ -105,8 +108,17 @@ for doc, score in rrf([bm25, dense]):
     print(doc, round(score, 5))
 
 
-def recall_at_k(ranked, relevant, k):
+def hit_at_k(ranked, relevant, k):
     return any(d in relevant for d in ranked[:k])
+
+
+def recall_at_k(ranked, relevant, k):
+    return len(set(ranked[:k]) & set(relevant)) / len(relevant)
+
+
+# The answer needs both the rule (P4) and its exception (P7).
+print(hit_at_k(["P2", "P4", "P1"], {"P4", "P7"}, 3))     # True
+print(recall_at_k(["P2", "P4", "P1"], {"P4", "P7"}, 3))  # 0.5
 
 
 def mrr(results):
@@ -137,7 +149,7 @@ print(round(mrr(evals), 3))  # (1/2 + 1 + 0) / 3 = 0.5
 - BM25 excels at exact terms and identifiers. Dense retrieval excels at paraphrases. Hybrid retrieval gets both.
 - Reciprocal rank fusion combines ranked lists using ranks only, rewarding agreement.
 - Cross-encoder rerankers read query and passage together and run on a small candidate pool.
-- Measure recall at the pool size and at the prompt size to find which stage is failing.
+- Measure hit rate or recall at the pool size and at the prompt size to find which stage is failing.
 
 ## Check your understanding
 
@@ -156,6 +168,6 @@ print(round(mrr(evals), 3))  # (1/2 + 1 + 0) / 3 = 0.5
 
 </details>
 
-*Last reviewed: 2026-12-16*
+*Last reviewed: 2026-12-24*
 
 **Next** → [8.3 Evidence and abstention](evidence-and-abstention.md)

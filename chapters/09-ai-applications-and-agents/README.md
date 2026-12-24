@@ -11,6 +11,8 @@ Chapter 8 produced grounded answers. A real support assistant has to do more: re
 - Write prompts as specifications and validate structured outputs, including references, before use.
 - Define tools, keep authority in the application, and make side effects safe to retry with idempotency keys and persisted state.
 - Choose between fixed workflows and agent loops, bound loops with budgets, and end every run with a deliberate outcome.
+- Control what an agent sees and remembers, and connect tools through MCP without handing over trust.
+- Design for prompt injections that succeed, and isolate model-written code.
 
 ## Prerequisites
 
@@ -30,6 +32,14 @@ Separate the proposed action from the application that executes it. Record the s
 
 Use a loop when the next observation genuinely affects the next step. Bound the number of calls, elapsed time and spending. Covers workflows versus agents, budgets, progress detection and terminal outcomes.
 
+### [9.4 Context, memory and MCP](context-memory-and-mcp.md)
+
+An agent's context grows with every step, so decide what stays, what is summarized and what is stored elsewhere. Covers context cost, compaction, long-term memory with scope and expiry, and what the Model Context Protocol does and does not provide.
+
+### [9.5 Prompt injection and sandboxing](prompt-injection-and-sandboxing.md)
+
+Any text an agent reads can try to give it orders. Assume some attempts will succeed, and limit the damage. Covers direct and indirect injection, the dangerous combination of capabilities, layered defences, sandboxes and security testing.
+
 ## Key terms
 
 | Term | Meaning in this chapter |
@@ -43,6 +53,11 @@ Use a loop when the next observation genuinely affects the next step. Bound the 
 | Agent loop | Model repeatedly choosing actions based on observations |
 | Budget | Limit on calls, time or spend per run |
 | Terminal outcome | A named way a run ends, with a defined hand-off |
+| Compaction | Replacing old context with a summary that keeps what later steps need |
+| Long-term memory | Stored information that later runs can load |
+| MCP | Model Context Protocol, an open standard for connecting applications to tools and data |
+| Indirect prompt injection | An attack hidden in content the agent fetches |
+| Sandbox | An isolated environment that limits what running code can reach |
 
 ## Design principles
 
@@ -51,6 +66,7 @@ Use a loop when the next observation genuinely affects the next step. Bound the 
 3. Every side effect is retry-safe. Persist the key before the first attempt.
 4. Every loop is bounded, and every exit is named.
 5. Every run leaves a trace: inputs, actions, results and outcome.
+6. Every design assumes the model can be fooled, and limits what happens next.
 
 ## Homework
 

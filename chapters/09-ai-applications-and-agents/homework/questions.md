@@ -47,6 +47,8 @@ Combine `used < limit` and `cost <= remaining` with `and`, and return the boolea
 2. A side-effecting call times out three times. The client generated a new UUID for each attempt. In the worst case, how many times did the action happen?
 3. An agent's budget is 8 model calls and $0.10. Calls cost $0.015 each. Which budget binds first?
 4. Classify each failure as retryable or permanent: HTTP 503, HTTP 404 for the order, a schema validation error in the model's output, a rate-limit response.
+5. An agent has a 1,500-token fixed prompt and adds 1,000 tokens per step. How many input tokens do eight steps read? What if the history is compacted to 400 tokens after step 4?
+6. An agent can call `search_public_web`, `get_customer_history` and `post_to_public_forum`. Which dangerous combination does it have (lesson 9.5)? Name two different ways to remove it.
 
 <details markdown="1">
 <summary>Answers</summary>
@@ -55,6 +57,8 @@ Combine `used < limit` and `cost <= remaining` with `and`, and return the boolea
 2. Up to **3** times, plus once more if a fourth attempt succeeded. Each attempt looked like a new operation to the server.
 3. $0.10 / $0.015 = 6.67, so the spend budget allows only **6** calls before the 8-call limit is reached. Spend binds first.
 4. 503: retryable with backoff. 404: permanent. Schema error: retry the *model* once with corrective feedback (lesson 9.1), then fall back. Rate limit: retryable after the indicated delay.
+5. Without compaction: 8 × 1,500 + 1,000 × (8 × 7 / 2) = 12,000 + 28,000 = **40,000**. With it: the first four steps read 4 × 1,500 + 6,000 = 12,000, and the last four read 4 × 1,900 + 6,000 = 13,600, for **25,600** in total.
+6. Untrusted content (web pages), private data (customer history) and an outward channel (the forum). For example, drop the forum tool or require a person to approve each post, or split the work so that the agent that reads the web has no access to customer history.
 
 </details>
 

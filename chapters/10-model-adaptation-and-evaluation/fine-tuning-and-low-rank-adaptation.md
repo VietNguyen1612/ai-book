@@ -25,6 +25,7 @@ After this lesson you can:
 | Style or tone hard to describe in words | **Fine-tuning** | Many examples teach what instructions cannot |
 | Domain classification with many labels | **Fine-tuning** (often of a small model) | Learned decision boundaries beat long prompts |
 | Long prompt with many examples is too slow or costly | **Fine-tuning** | Bakes the examples into weights and shortens the prompt |
+| Large model is accurate but too costly for one narrow task | **Distillation** into a small model (11.4) | The small model learns from the large one's outputs |
 | Model misreads evidence in a consistent way | Prompting first, then **fine-tuning** | Only if error analysis (10.1) shows it is a reasoning failure |
 
 A useful rule: **fine-tune for behavior, retrieve for knowledge.**
@@ -78,7 +79,7 @@ Step by step:
 | 64 | 131,072 | 12.5% |
 | 512 | 1,048,576 | 100% (no savings) |
 
-Higher rank means more capacity and more risk of overfitting a small dataset. Ranks of 4–32 are common starting points. **QLoRA** goes further by storing the frozen base weights in 4-bit precision during training, which cuts memory again.
+Higher rank means more capacity and more risk of overfitting a small dataset. Ranks of 4–32 are common starting points. **QLoRA** goes further by storing the frozen base weights in 4-bit precision during training, which cuts memory again (lesson 11.4 explains quantization).
 
 ## Overfitting and forgetting
 

@@ -24,7 +24,7 @@ Split a document where its meaning changes. Keep source ID, revision and section
 
 ### [8.2 Hybrid retrieval and reranking](hybrid-retrieval-and-reranking.md)
 
-Lexical retrieval matches identifiers precisely. Vector retrieval can find paraphrases. Reciprocal rank fusion combines ordered lists without assuming comparable raw scores. Covers BM25, dense retrieval, RRF, cross-encoder reranking, recall@k and MRR.
+Lexical retrieval matches identifiers precisely. Vector retrieval can find paraphrases. Reciprocal rank fusion combines ordered lists without assuming comparable raw scores. Covers BM25, dense retrieval, RRF, cross-encoder reranking, hit rate@k, recall@k and MRR.
 
 ### [8.3 Evidence and abstention](evidence-and-abstention.md)
 
@@ -41,6 +41,8 @@ Measure retrieval separately from answer quality. Check whether each factual cla
 | Dense retrieval | Ranking by embedding similarity |
 | Reciprocal rank fusion | Combining ranked lists by summing 1 / (k + rank) |
 | Cross-encoder | Model that scores a query and a passage read together |
+| Hit rate@k | Share of questions with at least one relevant chunk in the top k |
+| Recall@k | Share of a question's relevant chunks found in the top k, averaged over questions |
 | Faithfulness | Every claim follows from the cited evidence |
 | Sufficiency | The evidence covers what the question asks |
 | Abstention | Declining to answer automatically and routing to a better path |

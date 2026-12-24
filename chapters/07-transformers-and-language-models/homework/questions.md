@@ -43,6 +43,8 @@ Replace the starter exception and add a fourth test of your own.
 2. With values 10, 20 and 0 for those tokens, what is the output?
 3. Two tokens have probabilities 0.8 and 0.2 at T = 1. What are their probabilities at T = 0.5?
 4. A model assigns probability 0.1 to each of the four tokens of a correct continuation. What are its loss and perplexity on that continuation?
+5. A transformer block has d = 512. Count the parameters in its attention, its feed-forward network and the whole block. If the feed-forward network is replaced by four experts of the same size with one used per token, what are the total and active counts (ignore the router)?
+6. A reasoning model adds 1,200 tokens to a 200-token reply at 50 tokens per second. How does the decode time change? Would you use it to route tickets?
 
 <details markdown="1">
 <summary>Answers</summary>
@@ -51,6 +53,8 @@ Replace the starter exception and add a fourth test of your own.
 2. 1.25 + 5 + 0 = **6.25**.
 3. The odds are 4:1, and squaring them gives 16:1, so the probabilities are **16/17 ≈ 0.94** and **1/17 ≈ 0.06**.
 4. The loss is −ln 0.1 ≈ **2.30** per token and the perplexity is e^2.30 = **10**. The model is as uncertain as choosing among 10 equally likely tokens.
+5. d² = 262,144. Attention is 4d² = **1,048,576**, feed-forward is 8d² = **2,097,152**, and the block is **3,145,728**. With four experts the total is 1,048,576 + 4 × 2,097,152 = **9,437,184**. The active count stays at **3,145,728**, because one expert runs per token.
+6. From 200 / 50 = **4 s** to 1,400 / 50 = **28 s**. Routing usually takes one step, so the extra time and cost are unlikely to pay off. Save reasoning for multi-step tickets, and measure the gain on that slice.
 
 </details>
 

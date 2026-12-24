@@ -164,4 +164,4 @@ print(round(loss, 2), round(math.exp(loss), 2))  # 1.04 2.83
 
 *Last reviewed: 2026-12-16*
 
-**Next** → [Chapter 7 lab](homework/questions.md)
+**Next** → [7.4 Transformer blocks and mixture of experts](transformer-blocks-and-experts.md)

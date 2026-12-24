@@ -150,4 +150,4 @@ print(round(combined([0.95, 0.05], [0.90, 0.60]), 3))     # 0.885, looks better 
 
 *Last reviewed: 2026-12-16*
 
-**Next** → [Chapter 11 lab](homework/questions.md)
+**Next** → [11.4 Quantization, distillation and speculative decoding](smaller-and-faster-models.md)

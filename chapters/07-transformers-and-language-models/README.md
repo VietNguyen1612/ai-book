@@ -11,6 +11,8 @@ The support assistant in Part IV is built on a large language model. You will no
 - Explain subword tokenization and budget a context window across instructions, history, evidence and output.
 - Compute scaled dot-product attention with a causal mask, and explain why position must be added.
 - Describe pretraining, instruction tuning and decoding, and choose decoding settings for a task.
+- Count the parameters of a transformer block, and tell total from active parameters in a mixture-of-experts model.
+- Decide when a ticket deserves a reasoning model, and budget tokens for images.
 
 ## Prerequisites
 
@@ -30,6 +32,14 @@ Each attention head compares a query with keys, scales the scores and applies so
 
 Next-token training rewards probability assigned to the observed continuation. During generation each selected token becomes part of the next input. Covers cross-entropy and perplexity, instruction and preference tuning, greedy decoding, temperature, top-k and top-p.
 
+### [7.4 Transformer blocks and mixture of experts](transformer-blocks-and-experts.md)
+
+A transformer block adds the output of attention and then of a feed-forward network to a running vector for each token. Mixture-of-experts models use only a few of many feed-forward networks per token. Covers residual connections, layer normalization, parameter counting, routing and load balancing.
+
+### [7.5 Reasoning and multimodal models](reasoning-and-multimodal-models.md)
+
+Reasoning models spend extra output tokens before they answer. Multimodal models turn images or audio into tokens beside the text. Covers reasoning cost, test-time compute, majority voting, image patches, cropping and verifying values read from images.
+
 ## Key terms
 
 | Term | Meaning in this chapter |
@@ -44,6 +54,11 @@ Next-token training rewards probability assigned to the observed continuation. D
 | Perplexity | exp(average next-token loss), lower is better |
 | Temperature | Divides logits to sharpen (T < 1) or flatten (T > 1) the distribution |
 | Top-p | Samples from the smallest set of tokens covering probability p |
+| Residual connection | Adds a sublayer's output to its input instead of replacing it |
+| Mixture of experts | Many feed-forward networks, of which a router picks a few per token |
+| Active parameters | The parameters actually used to process one token |
+| Reasoning tokens | Output tokens spent working on a problem before the answer |
+| Image patch | A small square of pixels that becomes one vector in the sequence |
 
 ## The transformer in one picture
 

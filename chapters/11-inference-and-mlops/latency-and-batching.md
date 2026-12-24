@@ -29,7 +29,7 @@ For one assistant request:
 | Queue time | Load relative to capacity | More replicas, autoscaling, priority queues |
 | Retrieval | Index size, reranker | Smaller candidate pools, caching, faster rerankers |
 | Prefill | Prompt length | Shorter prompts, prompt caching |
-| Decode | Output length ÷ tokens per second | Shorter outputs, faster or smaller models |
+| Decode | Output length ÷ tokens per second | Shorter outputs, faster or smaller models (lesson 11.4) |
 
 Two metrics matter most for generation:
 

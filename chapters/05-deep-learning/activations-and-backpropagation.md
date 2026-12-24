@@ -91,7 +91,7 @@ All gradients are negative, so gradient descent *increases* every parameter, pus
 
 ### Vanishing gradients
 
-The sigmoid's derivative is at most 0.25. Through ten sigmoid layers, gradients can shrink by 0.25¹⁰ ≈ 10⁻⁶, so early layers barely learn. ReLU (derivative 1 when active), careful initialization, normalization layers and residual connections (adding a layer's input to its output) all keep gradients flowing in deep networks.
+The sigmoid's derivative is at most 0.25. Through ten sigmoid layers, gradients can shrink by 0.25¹⁰ ≈ 10⁻⁶, so early layers barely learn. ReLU (derivative 1 when active), careful initialization, normalization layers and residual connections (adding a layer's input to its output, see lesson 7.4) all keep gradients flowing in deep networks.
 
 ### Exploding gradients
 

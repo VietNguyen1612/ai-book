@@ -37,7 +37,7 @@ A contrastive objective encourages matched items to score above mismatches. The 
 | Embedding | Dense learned vector representing an item's meaning |
 | Cosine similarity | Similarity of direction, ignoring length |
 | Nearest-neighbour search | Finding the stored vectors most similar to a query |
-| Recall@k | Share of queries whose relevant item appears in the top k |
+| Recall@k | Share of a query's relevant items found in the top k, averaged over queries |
 | K-means | Clustering by alternating assignment and centroid updates |
 | Inertia | Sum of squared distances from points to their centroids |
 | Robust z-score | (x − median) / MAD, an outlier score that outliers cannot distort |

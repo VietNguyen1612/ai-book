@@ -154,4 +154,4 @@ In this simulated queue, every draft is accepted, most within 3 seconds, and bot
 
 *Last reviewed: 2026-12-16*
 
-**Next** → [12.3 Capstone design review](capstone-design-review.md)
+**Next** → [12.3 Regulation and documentation](regulation-and-documentation.md)

@@ -34,13 +34,13 @@ Slicing `ranked[:k]` never raises, even when k exceeds the length. Combine it wi
 
 ### Stretch goals
 
-1. Write `recall_at_k(results, k)` that averages `hit_at_k` over a list of `(ranked, relevant)` pairs.
+1. Write `hit_rate_at_k(results, k)` that averages `hit_at_k` over a list of `(ranked, relevant)` pairs. Then write `recall_at_k(results, k)` and find an input where the two differ.
 2. Write `reciprocal_rank(ranked, relevant)` and `mrr(results)`.
 3. Write `rrf(rankings, k=60)` and check it against the worked example in [lesson 8.2](../hybrid-retrieval-and-reranking.md).
 
 ## Retrieval-evaluation problems
 
-Four labeled questions, with the top 5 retrieved chunk IDs for each:
+Four labeled questions, with the top 5 retrieved chunk IDs for each. Every question has exactly one relevant chunk, so recall@k and hit rate@k are the same here:
 
 | Question | Ranked results | Relevant |
 |---|---|---|

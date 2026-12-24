@@ -69,7 +69,7 @@ A single head produces one weighting per token. **Multi-head attention** runs se
 
 ## Position
 
-Attention by itself is **order-blind**. Shuffle the tokens and each token gets the same set of scores, just in a different order. But “payment failed after delivery” and “delivery failed after payment” describe different problems. Transformers add positional information in one of several ways:
+Attention without a mask is **order-blind**. Shuffle the tokens and each token gets the same set of scores, just in a different order, so its output does not change. A causal mask adds a weak hint, because each token sees only what came before it, but within a layer those earlier tokens are still an unordered set. But “payment failed after delivery” and “delivery failed after payment” describe different problems. Transformers add positional information in one of several ways:
 
 - **Learned absolute embeddings.** A vector for each position (1, 2, 3, …) is added to the token embedding. They are simple, but limited to the trained maximum length.
 - **Sinusoidal encodings.** Fixed sine and cosine patterns of different frequencies, added to embeddings.
@@ -125,14 +125,14 @@ print(w, out)                                       # [1.0, 0.0] [4.0]
 - Attention scores each allowed key against a query, normalizes with softmax and returns a weighted mix of values.
 - Scores are scaled by √d, and causal masks set future scores to −∞ before softmax.
 - Multiple heads learn different relationships in parallel.
-- Attention is order-blind. Positional embeddings, often rotary, supply word order.
+- Unmasked attention is order-blind, and a causal mask gives only a weak hint of order. Positional information, often rotary, supplies word order.
 
 ## Check your understanding
 
 1. What does the head return if the second token is masked?
 2. Three tokens have scaled scores 0, 0 and ln 2, with values 3, 6 and 9. What is the output?
 3. Why must the mask be applied before the softmax rather than after?
-4. Without positional information, could a model distinguish “refund then cancel” from “cancel then refund”? Why or why not?
+4. Without positional information, could an attention layer with no mask distinguish “refund then cancel” from “cancel then refund”? Does a causal mask change the answer?
 
 <details markdown="1">
 <summary>Answers</summary>
@@ -140,10 +140,10 @@ print(w, out)                                       # [1.0, 0.0] [4.0]
 1. All the weight goes to the first token (exp(−∞) = 0), so the output is that token's value, **4**.
 2. exp values are 1, 1 and 2, summing to 4. The weights are 0.25, 0.25 and 0.5. Output = 0.75 + 1.5 + 4.5 = **6.75**.
 3. Softmax normalizes over all inputs. If future scores are present, they take some of the probability mass. Zeroing them afterwards leaves the remaining weights summing to less than 1 and still shaped by future tokens.
-4. Not from attention alone. The same tokens produce the same set of query–key scores in any order, so without position the two sentences look identical. Positional embeddings make the order visible.
+4. Without a mask, no. Each token produces the same set of query–key scores in either order, so its output is the same in both sentences. With a causal mask, partly. “Refund” sees only itself in the first sentence but all three words in the second, so its output changes. Even so, each token treats the words before it as an unordered set within that layer. Positional information makes order and distance explicit.
 
 </details>
 
-*Last reviewed: 2026-12-16*
+*Last reviewed: 2026-12-24*
 
 **Next** → [7.3 Pretraining and decoding](pretraining-and-decoding.md)

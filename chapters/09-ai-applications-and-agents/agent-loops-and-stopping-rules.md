@@ -162,4 +162,4 @@ The third search returns a result identical to an earlier one, so the loop stops
 
 *Last reviewed: 2026-12-16*
 
-**Next** → [Chapter 9 lab](homework/questions.md)
+**Next** → [9.4 Context, memory and MCP](context-memory-and-mcp.md)

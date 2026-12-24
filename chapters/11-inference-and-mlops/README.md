@@ -11,6 +11,7 @@ Launch is the start of the work, not the end. Once the assistant handles real ti
 - Break latency into queueing, prefill and decode, and choose the optimization that targets the bottleneck.
 - Version every output-shaping component in a release manifest, roll out gradually, and isolate regressions with factorial replays.
 - Monitor inputs, outputs and outcomes by segment, quantify drift, and separate mix effects from quality changes.
+- Estimate what quantization, distillation and speculative decoding would save, and what each could break.
 
 ## Prerequisites
 
@@ -30,6 +31,10 @@ Version the model, tokenizer, instructions, index and application together. Keep
 
 Monitor input mix and outcomes by segment. A change in inputs is a reason to investigate. Delayed labels help determine whether quality changed. Covers monitoring layers, kinds of drift, PSI, mix-adjusted metrics, delayed labels and actionable alerts.
 
+### [11.4 Quantization, distillation and speculative decoding](smaller-and-faster-models.md)
+
+Quantization stores numbers with fewer bits, distillation trains a small model to imitate a large one, and speculative decoding lets a small model guess ahead. Covers memory arithmetic for weights and the KV cache, rounding error, teacher and student accuracy, and acceptance rates.
+
 ## Key terms
 
 | Term | Meaning in this chapter |
@@ -45,6 +50,10 @@ Monitor input mix and outcomes by segment. A change in inputs is a reason to inv
 | Covariate / prior / concept drift | Shift in inputs / in label mix / in the correct answer itself |
 | PSI | Population stability index, a measure of distribution shift |
 | Mix-adjusted metric | Segment scores reweighted to a fixed reference mix |
+| Quantization | Storing weights or cache values with fewer bits plus a scale |
+| Distillation | Training a small student model to reproduce a larger teacher |
+| Speculative decoding | A draft model proposes tokens that the target model checks in one pass |
+| Acceptance rate | Share of drafted tokens that the target model keeps |
 
 ## An on-call runbook outline
 
